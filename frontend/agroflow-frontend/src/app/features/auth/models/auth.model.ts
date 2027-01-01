@@ -16,3 +16,8 @@ export interface AuthSession {
   user: AuthUser;
 
 }
+export interface RegistrationRequest {
+  displayName: string;
+  email: string;
+  password: string;
+}

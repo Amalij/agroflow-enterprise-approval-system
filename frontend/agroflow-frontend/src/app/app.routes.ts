@@ -9,6 +9,7 @@ export const routes: Routes = [
     path: 'login',
     loadComponent: () => import('./features/pages/login/login-page.component').then((module) => module.LoginPageComponent)
   },
+  { path: 'signup', data: { signup: true }, loadComponent: () => import('./features/pages/login/login-page.component').then(module => module.LoginPageComponent) },
   {
     path: '',
     canActivate: [authGuard],

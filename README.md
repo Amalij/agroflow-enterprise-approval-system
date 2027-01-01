@@ -13,3 +13,11 @@ The frontend uses actual server endpoints; there is no fake authentication or de
 ## Development team
 - Amali Jayathissa
 - Sawani Ayodha
+
+
+## Account access (frontend refresh)
+
+- Sign in: `http://localhost:4200/login`
+- Sign up: `http://localhost:4200/signup`
+- Signup submits a real registration request to `POST /api/auth/register`; it does not activate an account locally. Administrator approval and email verification are part of the backend integration plan.
+- The refreshed UI uses the same Angular/TypeScript/Material stack and role-based routes. Real sign-in, signup and workspace data require the corresponding backend APIs. See [backend implementation guide](docs/BACKEND_IMPLEMENTATION.md).

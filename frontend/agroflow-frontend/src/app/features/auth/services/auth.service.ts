@@ -1,7 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { computed, inject, Injectable, signal } from '@angular/core';
 import { catchError, firstValueFrom, Observable, of, switchMap, tap, timeout } from 'rxjs';
-import { AuthCredentials, AuthSession, AuthUser } from '../models/auth.model';
+import { AuthCredentials, AuthSession, AuthUser, RegistrationRequest } from '../models/auth.model';
 import { AUTH_CONFIG } from '../auth.config';
 import { USER_ROLES } from '../../users/models/user.model';
 
@@ -29,6 +29,12 @@ export class AuthService {
     return this.http.get<void>('/api/auth/csrf').pipe(
       switchMap(() => this.http.post<AuthSession>(AUTH_CONFIG.loginEndpoint, credentials)),
       tap(session => { this.accept(session.user); this.sessionUnavailable.set(false); })
+    );
+  }
+
+  register(request: RegistrationRequest): Observable<void> {
+    return this.http.get<void>('/api/auth/csrf').pipe(
+      switchMap(() => this.http.post<void>('/api/auth/register', request))
     );
   }
 

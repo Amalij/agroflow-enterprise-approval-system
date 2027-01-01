@@ -1,82 +1,77 @@
-<main class="login-shell">
-  <aside class="brand-panel" aria-label="AgroFlow">
-    <div class="brand-lockup">
-      <span class="brand-mark"><mat-icon>eco</mat-icon></span>
-      <span class="brand-name">agro<span>flow</span></span>
-    </div>
-
-    <div class="brand-message">
-      <p class="brand-eyebrow">ENTERPRISE WORKSPACE</p>
-      <h1>Clear workflows.<br>Confident decisions.</h1>
-      <p>Enterprise Workflow &amp; Approval Management System</p>
-    </div>
-
-    <div class="brand-footer"><span class="footer-rule"></span><span>AGROFLOW ENTERPRISE</span></div>
-  </aside>
-
-  <section class="login-region" aria-labelledby="login-title">
-    <div class="login-content">
-      <div class="mobile-brand" aria-label="AgroFlow">
-        <span class="brand-mark"><mat-icon>eco</mat-icon></span>
-        <span class="brand-name">agro<span>flow</span></span>
+<main class="auth-shell">
+  <aside class="auth-brand">
+    <a class="brand-lockup" routerLink="/login" aria-label="AgroFlow home">
+      <span class="brand-mark"><mat-icon>eco</mat-icon></span><span>AgroFlow<small>Enterprise Approval System</small></span>
+    </a>
+    <div class="brand-content">
+      <p class="brand-kicker"><span></span> Enterprise workspace</p>
+      <h1>Better decisions.<br><em>Smoother workflows.</em></h1>
+      <p class="brand-description">Manage requests, approvals and finance operations in one connected workspace.</p>
+      <div class="workflow" aria-label="Request approval workflow">
+        <div class="workflow-step"><span class="step-icon"><mat-icon>description</mat-icon></span><div><strong>Submit a request</strong><small>Capture the details</small></div></div>
+        <div class="workflow-connector"></div>
+        <div class="workflow-step"><span class="step-icon"><mat-icon>rule</mat-icon></span><div><strong>Review &amp; approve</strong><small>Route to the right people</small></div></div>
+        <div class="workflow-connector"></div>
+        <div class="workflow-step"><span class="step-icon"><mat-icon>task_alt</mat-icon></span><div><strong>Track completion</strong><small>Stay informed at every step</small></div></div>
       </div>
-
-      <mat-card class="login-card" appearance="outlined">
-        <div class="login-intro">
-          <p class="eyebrow">WELCOME BACK</p>
-          <h2 id="login-title">Sign in to AgroFlow</h2>
-          <p>Use your organization account to continue.</p>
-        </div>
-
-        @if (authUnavailable && !errorMessage) { <div class="form-alert" role="status"><mat-icon>cloud_off</mat-icon><span>Server connection is unavailable. Please retry when the backend is running.</span></div> }
-        @if (errorMessage) {
-          <div class="form-alert" role="alert"><mat-icon>error_outline</mat-icon><span>{{ errorMessage }}</span></div>
-        }
-
-        <form [formGroup]="form" (ngSubmit)="signIn()" novalidate>
-          <mat-form-field appearance="outline" class="full-width">
-            <mat-label>Email / Username</mat-label>
-            <input matInput type="email" formControlName="email" autocomplete="username" placeholder="name@organization.com">
-            <mat-icon matPrefix>mail_outline</mat-icon>
-            @if (form.controls.email.hasError('required') && form.controls.email.touched) {
-              <mat-error>Email or username is required.</mat-error>
-            }
-            @if (form.controls.email.hasError('email') && form.controls.email.touched) {
-              <mat-error>Enter a valid email address.</mat-error>
-            }
-          </mat-form-field>
-
-          <mat-form-field appearance="outline" class="full-width">
-            <mat-label>Password</mat-label>
-            <input matInput [type]="showPassword ? 'text' : 'password'" formControlName="password" autocomplete="current-password">
-            <mat-icon matPrefix>lock_outline</mat-icon>
-            <button mat-icon-button matSuffix type="button" [attr.aria-label]="showPassword ? 'Hide password' : 'Show password'" (click)="showPassword = !showPassword">
-              <mat-icon>{{ showPassword ? 'visibility_off' : 'visibility' }}</mat-icon>
-            </button>
-            @if (form.controls.password.hasError('required') && form.controls.password.touched) {
-              <mat-error>Password is required.</mat-error>
-            }
-          </mat-form-field>
-
-          <div class="form-options">
-            <mat-checkbox formControlName="rememberMe" color="primary">Remember me</mat-checkbox>
-            <a href="#password-reset" (click)="showPasswordResetGuidance($event)">Forgot Password?</a>
-          </div>
-
-          @if (forgotMessage) {
-            <p class="forgot-guidance" role="status">{{ forgotMessage }}</p>
-          }
-
-          <button mat-flat-button color="primary" class="sign-in-button" type="submit" [disabled]="submitting">
-            <span>{{ submitting ? 'Signing in...' : 'Sign In' }}</span>
-            <mat-icon>{{ submitting ? 'hourglass_top' : 'arrow_forward' }}</mat-icon>
-          </button>
-        </form>
-
-        
-      </mat-card>
-
-      <p class="login-footer">Secure access for your organization</p>
     </div>
+    <div class="brand-bottom"><mat-icon>lock_outline</mat-icon> Secure, role-based workspace</div>
+  </aside>
+  <section class="auth-main">
+    <nav class="auth-nav" aria-label="Account access">
+      <a routerLink="/login" class="mobile-brand"><mat-icon>eco</mat-icon> AgroFlow</a>
+      @if(signup){<span>Already registered?</span><a routerLink="/login" class="nav-link">Sign in <mat-icon>arrow_forward</mat-icon></a>}
+      @else{<span>New to AgroFlow?</span><a routerLink="/signup" class="nav-link">Sign up <mat-icon>arrow_forward</mat-icon></a>}
+    </nav>
+    <div class="auth-center">
+      <div class="auth-card">
+        @if (registered) {
+          <div class="auth-symbol success"><mat-icon>mark_email_read</mat-icon></div>
+          <h2>Request submitted</h2>
+          <p class="intro">If your registration is eligible, follow the verification instructions sent to your email. Your organization may need to approve access before you can sign in.</p>
+          <a routerLink="/login" class="primary-button">Return to sign in <mat-icon>arrow_forward</mat-icon></a>
+        } @else {
+          <div class="auth-symbol"><mat-icon>{{signup ? 'person_add' : 'lock_open'}}</mat-icon></div>
+          <h2>{{ signup ? 'Create your account' : 'Welcome back' }}</h2>
+          <p class="intro">{{signup ? 'Request access to your organization’s AgroFlow workspace.' : 'Sign in to access your approval workspace.'}}</p>
+          @if (authUnavailable) {
+            <div class="message warning" role="status"><mat-icon>info_outline</mat-icon><span>The authentication service is currently unavailable. You can try again when it is online.</span></div>
+          }
+          @if (signup) {
+            <form [formGroup]="signupForm" (ngSubmit)="register()" novalidate>
+              <label for="fullname">Full name</label>
+              <div class="input-wrap"><mat-icon>person_outline</mat-icon><input id="fullname" autocomplete="name" formControlName="displayName" placeholder="Your full name" required maxlength="120"></div>
+              @if(signupForm.controls.displayName.touched && signupForm.controls.displayName.invalid){<p class="field-error">Enter your full name.</p>}
+              <label for="signup-email">Work email</label>
+              <div class="input-wrap"><mat-icon>mail_outline</mat-icon><input id="signup-email" type="email" autocomplete="email" formControlName="email" placeholder="name@company.com" maxlength="254" required></div>
+              @if(signupForm.controls.email.touched && signupForm.controls.email.invalid){<p class="field-error">Enter a valid email address.</p>}
+              <label for="new-password">Password</label>
+              <div class="input-wrap"><mat-icon>lock_outline</mat-icon><input id="new-password" [type]="showPassword ? 'text' : 'password'" autocomplete="new-password" formControlName="password" placeholder="Create a password" required maxlength="128"><button type="button" class="visibility" (click)="showPassword = !showPassword" [attr.aria-label]="showPassword ? 'Hide password' : 'Show password'"><mat-icon>{{showPassword ? 'visibility_off' : 'visibility'}}</mat-icon></button></div>
+              <p class="hint" [class.field-error]="signupForm.controls.password.touched && signupForm.controls.password.invalid">Use 12–128 characters.</p>
+              <label for="confirm-password">Confirm password</label>
+              <div class="input-wrap"><mat-icon>lock_outline</mat-icon><input id="confirm-password" [type]="showConfirmation ? 'text' : 'password'" autocomplete="new-password" formControlName="confirmPassword" placeholder="Re-enter your password" required maxlength="128"><button type="button" class="visibility" (click)="showConfirmation = !showConfirmation" [attr.aria-label]="showConfirmation ? 'Hide confirmation' : 'Show confirmation'"><mat-icon>{{showConfirmation ? 'visibility_off' : 'visibility'}}</mat-icon></button></div>
+              @if(signupForm.controls.confirmPassword.touched && (signupForm.hasError('mismatch') || signupForm.controls.confirmPassword.invalid)){<p class="field-error">Passwords must match.</p>}
+              <div class="message neutral"><mat-icon>verified_user</mat-icon><span>Your email and organization’s approval will be required. Access permissions are assigned by an administrator.</span></div>
+              @if(errorMessage){<div class="message error" role="alert"><mat-icon>error_outline</mat-icon><span>{{errorMessage}}</span></div>}
+              <button class="primary-button" type="submit" [disabled]="submitting">{{submitting ? 'Submitting…' : 'Request access'}}<mat-icon>arrow_forward</mat-icon></button>
+            </form>
+          } @else {
+            <form [formGroup]="loginForm" (ngSubmit)="signIn()" novalidate>
+              <label for="email">Work email</label>
+              <div class="input-wrap"><mat-icon>mail_outline</mat-icon><input id="email" type="email" autocomplete="username" formControlName="email" placeholder="name@company.com" required maxlength="254"></div>
+              @if(loginForm.controls.email.touched && loginForm.controls.email.invalid){<p class="field-error">Enter a valid email address.</p>}
+              <label for="password">Password</label>
+              <div class="input-wrap"><mat-icon>lock_outline</mat-icon><input id="password" [type]="showPassword ? 'text' : 'password'" autocomplete="current-password" formControlName="password" placeholder="Enter your password" required><button type="button" class="visibility" (click)="showPassword = !showPassword" [attr.aria-label]="showPassword ? 'Hide password' : 'Show password'"><mat-icon>{{showPassword ? 'visibility_off' : 'visibility'}}</mat-icon></button></div>
+              @if(loginForm.controls.password.touched && loginForm.controls.password.invalid){<p class="field-error">Enter your password.</p>}
+              <div class="form-options"><label class="checkbox"><input type="checkbox" formControlName="rememberMe"> Remember me</label><button type="button" class="text-button" (click)="showPasswordResetGuidance()">Forgot password?</button></div>
+              @if(forgotMessage){<div class="message neutral" role="status"><mat-icon>info_outline</mat-icon><span>{{forgotMessage}}</span></div>}
+              @if(errorMessage){<div class="message error" role="alert"><mat-icon>error_outline</mat-icon><span>{{errorMessage}}</span></div>}
+              <button class="primary-button" type="submit" [disabled]="submitting">{{submitting ? 'Signing in…' : 'Sign in'}}<mat-icon>arrow_forward</mat-icon></button>
+            </form>
+          }
+        }
+      </div>
+    </div>
+    <footer class="auth-footer">AgroFlow Enterprise <span>•</span> Internal approval management</footer>
   </section>
 </main>

@@ -56,7 +56,7 @@
       <span class="avatar"><mat-icon>person</mat-icon></span>
       <span class="profile-copy">
         <strong>{{ authService.currentUser()?.displayName ?? 'Account' }}</strong>
-        <small>{{ authService.currentUser()?.email ?? 'Signed-in user' }}</small>
+        <small>{{ authService.currentUser()?.role ?? 'Signed-in user' }}</small>
       </span>
       <mat-icon class="profile-chevron">expand_more</mat-icon>
     </button>
