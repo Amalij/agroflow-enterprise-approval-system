@@ -1,0 +1,15 @@
+<section class="roles-page">
+  <header class="page-heading"><h1>Role management</h1><p class="description">Review and configure the permissions for each organizational role.</p></header>
+  @if(error){<p role="alert" class="role-error">{{error}} <button mat-button (click)="load()">Retry</button></p>}
+  @if(message){<p role="status">{{message}}</p>}
+  @if(loading){<mat-spinner diameter="32"></mat-spinner>}
+  @if(directory;as data){
+    <div class="roles-grid">@for(role of data.roles;track role.name){
+      <mat-card appearance="outlined" class="role-card"><div class="role-card-heading"><span class="role-icon forest"><mat-icon>badge</mat-icon></span><small>{{role.permissions.length}} permissions</small></div><h2>{{role.name}}</h2><p>{{role.description}}</p><button mat-stroked-button (click)="select(role)">{{role.editable?'Manage permissions':'View permissions'}}</button></mat-card>
+    }@empty{<p>No roles configured.</p>}</div>
+    @if(selected;as role){<mat-card appearance="outlined" class="role-card"><div class="role-card-heading"><h2>{{role.name}} permissions</h2><button mat-icon-button aria-label="Close" (click)="selected=null"><mat-icon>close</mat-icon></button></div>
+      <div class="permission-grid">@for(permission of data.permissions;track permission.key){<div class="permission-row"><mat-checkbox [checked]="permissions.has(permission.key)" (change)="toggle(permission.key,$event.checked)" [disabled]="!role.editable||saving">{{permission.label}}</mat-checkbox><p>{{permission.description}}</p></div>}</div>
+      @if(role.editable){<button mat-flat-button (click)="save()" [disabled]="saving">{{saving?'Saving…':'Save permissions'}}</button>}
+    </mat-card>}
+  }
+</section>

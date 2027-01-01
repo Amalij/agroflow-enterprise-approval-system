@@ -1,0 +1,93 @@
+@import '@fontsource/dm-sans/latin-400.css';
+@import '@fontsource/dm-sans/latin-500.css';
+@import '@fontsource/dm-sans/latin-600.css';
+@import '@fontsource/dm-sans/latin-700.css';
+@import '@fontsource/space-grotesk/latin-500.css';
+@import '@fontsource/space-grotesk/latin-600.css';
+@import '@fontsource/space-grotesk/latin-700.css';
+@import 'material-icons/iconfont/material-icons.css';
+@import '@angular/material/prebuilt-themes/azure-blue.css';
+
+:root {
+  color-scheme: light;
+  --agro-ink: #172724;
+  --agro-muted: #60736a;
+  --agro-line: #dfe8e2;
+  --agro-paper: #ffffff;
+  --agro-canvas: #f4f7f5;
+  --agro-forest: #102f29;
+  --agro-leaf: #2c936c;
+  --agro-lime: #c9f3b3;
+  --agro-amber: #d99342;
+  --mat-sys-primary: #17694e;
+  --mat-sys-on-primary: #ffffff;
+  --mat-sys-primary-container: #e2f4e9;
+  --mat-sys-on-primary-container: #153c2a;
+  --mat-sys-secondary: #606e48;
+  --mat-sys-on-secondary: #ffffff;
+  --mat-sys-outline: #cbdad2;
+  font-family: 'DM Sans', sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  min-width: 320px;
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  color: var(--agro-ink);
+  background: var(--agro-canvas);
+}
+
+button,
+a {
+  font: inherit;
+}
+
+.mat-mdc-menu-panel {
+  border: 1px solid var(--agro-line);
+  border-radius: 8px !important;
+  box-shadow: 0 12px 32px rgb(24 45 32 / 12%) !important;
+}
+/* Unified Material controls and accessible interactive states across feature pages. */
+:root {
+  --mat-sys-surface: #ffffff;
+  --mat-sys-surface-container: #f2f6f3;
+  --mat-sys-surface-container-low: #f8faf8;
+  --mat-sys-surface-container-high: #e9f0eb;
+  --mat-sys-on-surface: #172724;
+  --mat-sys-on-surface-variant: #526b5e;
+  --mat-sys-outline-variant: #d8e4de;
+  --mat-sys-body-large: 400 15px/1.5 'DM Sans', sans-serif;
+  --mat-sys-body-medium: 400 14px/1.5 'DM Sans', sans-serif;
+  --mat-sys-body-small: 400 12px/1.5 'DM Sans', sans-serif;
+  --mat-sys-label-large: 600 14px/1.4 'DM Sans', sans-serif;
+  --mat-sys-label-medium: 600 12px/1.4 'DM Sans', sans-serif;
+  --mat-sys-title-medium: 600 16px/1.4 'DM Sans', sans-serif;
+  --mat-sys-corner-small: 9px;
+  --mat-sys-corner-medium: 14px;
+  --mat-sys-corner-large: 18px;
+}
+body { font-family: 'DM Sans', sans-serif; font-size: 14px; }
+:where(a,button,input,select,textarea):focus-visible { outline: 2px solid #289e73; outline-offset: 3px; }
+.mat-mdc-raised-button,.mat-mdc-unelevated-button,.mat-mdc-outlined-button { border-radius: 10px; min-height: 40px; }
+.mat-mdc-card { min-width: 0; }
+.mat-mdc-dialog-container { --mat-sys-corner-extra-large: 18px; }
+.mat-mdc-table { font-family: inherit; }
+.mat-mdc-row:hover { background: #f7faf8; }
+.mat-mdc-header-row { background: #f2f6f3; }
+.mat-mdc-header-cell { font-weight: 700; }
+.mat-mdc-form-field { min-width: 0; }
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}

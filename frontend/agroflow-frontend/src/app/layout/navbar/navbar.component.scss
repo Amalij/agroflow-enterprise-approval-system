@@ -1,0 +1,21 @@
+:host{display:block}
+.topbar{display:flex;min-height:76px;align-items:center;justify-content:space-between;padding:0 clamp(18px,3vw,48px);border-bottom:1px solid var(--agro-line);background:#fff}
+.topbar-leading,.topbar-actions{display:flex;align-items:center;min-width:0}.topbar-leading{gap:12px}
+.menu-toggle{display:none;color:#435b50}
+.breadcrumb{display:flex;align-items:center;min-width:0;gap:9px;color:#718178;font-size:14px}
+.breadcrumb mat-icon{width:19px;height:19px;font-size:19px;flex-shrink:0}
+.breadcrumb-current{overflow:hidden;color:var(--agro-ink);font-weight:700;text-overflow:ellipsis;white-space:nowrap}
+.topbar-actions{gap:20px;flex-shrink:0}
+.notification-button{color:#526a5d;background:#f2f6f3;border:1px solid #e3ebe6}
+.notification-menu-heading{display:flex;min-width:285px;align-items:center;justify-content:space-between;gap:12px;padding:16px;color:#263c30;font-size:14px}.notification-menu-heading span{color:#64756c;font-size:12px}
+.notification-menu-state{display:flex;min-height:74px;align-items:center;justify-content:center;padding:14px;color:#64756c;font-size:13px}
+.notification-menu-list{max-height:340px;overflow-y:auto}.notification-menu-list button{min-height:64px}.notification-menu-list [matListItemTitle]{color:#34463a;font-size:13px;font-weight:600}.notification-menu-list [matListItemLine]{color:#63786c;font-size:12px}.notification-menu-list mat-icon{color:#527660}
+.action-divider{height:34px;width:1px;background:var(--agro-line)}
+.profile-button{display:flex;min-width:0;align-items:center;gap:10px;padding:4px 0;color:inherit;cursor:pointer;text-align:left}
+.avatar{display:grid;width:39px;height:39px;place-items:center;border-radius:12px;background:#e6f4eb;color:#17694e;flex-shrink:0}
+.avatar mat-icon{width:22px;height:22px;font-size:22px}
+.profile-copy strong,.profile-copy small{display:block;max-width:190px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.profile-copy strong{color:var(--agro-ink);font-size:14px;font-weight:700}.profile-copy small{color:#6b7b72;font-size:12px;margin-top:3px}
+.profile-chevron{width:19px;height:19px;font-size:19px;color:#718178}
+@media(max-width:959px){.topbar{min-height:66px;padding:0 18px}.menu-toggle{display:inline-flex}}
+@media(max-width:560px){.topbar{padding:0 12px}.topbar-leading{gap:5px}.topbar-actions{gap:9px}.profile-copy,.profile-chevron,.action-divider,.breadcrumb-root,.breadcrumb mat-icon{display:none}}

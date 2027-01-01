@@ -1,0 +1,19 @@
+# Angular
+node_modules/
+.angular/
+dist/
+coverage/
+out-tsc/
+# Java
+target/
+*.class
+# Local config and secret material
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+# IDE and OS
+.idea/
+.DS_Store
+Thumbs.db
