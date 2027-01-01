@@ -1,0 +1,41 @@
+<section class="procurement-form-page" aria-labelledby="procurement-form-title">
+  <a class="back-link" routerLink="/procurement"><mat-icon>arrow_back</mat-icon>Back to Procurement</a>
+  <header class="page-heading"><div><p class="eyebrow">SUPPLY CHAIN WORKSPACE</p><h1 id="procurement-form-title">{{ pageTitle }}</h1><p class="description">Describe the goods or services and why they are needed.</p></div></header>
+  
+  
+  @if (errorMessage) { <div class="error-notice" role="alert"><mat-icon>error_outline</mat-icon><span>{{ errorMessage }}</span></div> }
+  @if (loadingDraft) { <div class="loading-panel"><mat-progress-spinner mode="indeterminate" diameter="32" aria-label="Loading draft"></mat-progress-spinner><span>Loading draft…</span></div> }
+
+  <mat-card appearance="outlined" class="form-card">
+    <div class="form-card-heading"><div><h2>Procurement Information</h2><p>All required fields are marked with an asterisk.</p></div></div><mat-divider></mat-divider>
+    <form [formGroup]="form" (ngSubmit)="submitForApproval()" novalidate>
+      <div class="form-grid">
+        <mat-form-field appearance="outline" class="wide-field"><mat-label>Request Title</mat-label><input matInput formControlName="requestTitle" maxlength="140">@if (form.controls.requestTitle.hasError('required') && form.controls.requestTitle.touched) { <mat-error>Request title is required.</mat-error> }</mat-form-field>
+        <mat-form-field appearance="outline"><mat-label>Department</mat-label><mat-select formControlName="departmentId">@for (department of departments; track department.id) { <mat-option [value]="department.id">{{ department.name }}</mat-option> }</mat-select>@if (form.controls.departmentId.hasError('required') && form.controls.departmentId.touched) { <mat-error>Select a department.</mat-error> }</mat-form-field>
+        <mat-form-field appearance="outline"><mat-label>Procurement Category</mat-label><mat-select formControlName="category">@for (category of categories; track category) { <mat-option [value]="category">{{ category }}</mat-option> }</mat-select>@if (form.controls.category.hasError('required') && form.controls.category.touched) { <mat-error>Select a category.</mat-error> }</mat-form-field>
+        <section class="wide-field purchase-items" formArrayName="items">
+          <div class="item-heading"><h2>Purchase items</h2><button mat-stroked-button type="button" (click)="addItem()"><mat-icon>add</mat-icon>Add item</button></div>
+          @for (item of items.controls; track item; let index = $index) {
+            <div class="purchase-item" [formGroupName]="index">
+              <div class="item-heading"><strong>Item {{index+1}}</strong><button mat-icon-button type="button" (click)="removeItem(index)" [disabled]="items.length===1" aria-label="Remove item"><mat-icon>delete_outline</mat-icon></button></div>
+              <div class="form-grid">
+                <mat-form-field appearance="outline"><mat-label>Item name</mat-label><input matInput formControlName="name" required><mat-error>Enter an item name.</mat-error></mat-form-field>
+                <mat-form-field appearance="outline"><mat-label>Specification / description</mat-label><input matInput formControlName="description" required><mat-error>Enter a description.</mat-error></mat-form-field>
+                <mat-form-field appearance="outline"><mat-label>Quantity</mat-label><input matInput type="number" min="1" step="1" formControlName="quantity" required><mat-error>Enter a positive whole quantity.</mat-error></mat-form-field>
+                <mat-form-field appearance="outline"><mat-label>Estimated unit price</mat-label><input matInput type="number" min="0.01" step="0.01" formControlName="estimatedUnitPrice" required><mat-error>Enter a positive price.</mat-error></mat-form-field>
+              </div>
+              <div class="item-total">Line total <strong>{{lineTotal(index).toFixed(2)}}</strong></div>
+            </div>
+          }
+          <div class="item-total grand-total">Estimated total <strong>{{estimatedTotal.toFixed(2)}}</strong></div>
+        </section>
+        <mat-form-field appearance="outline"><mat-label>Required Date</mat-label><input matInput [matDatepicker]="requiredDatePicker" [min]="minDate" formControlName="requiredDate"><mat-datepicker-toggle matIconSuffix [for]="requiredDatePicker"></mat-datepicker-toggle><mat-datepicker #requiredDatePicker></mat-datepicker>@if (form.controls.requiredDate.hasError('required') && form.controls.requiredDate.touched) { <mat-error>Required date is required.</mat-error> }@if (form.controls.requiredDate.hasError('pastDate')) { <mat-error>Required date cannot be in the past.</mat-error> }</mat-form-field>
+        <mat-form-field appearance="outline"><mat-label>Preferred Supplier</mat-label><input matInput formControlName="preferredSupplier" maxlength="160"><mat-hint>Optional</mat-hint></mat-form-field>
+        <mat-form-field appearance="outline" class="wide-field"><mat-label>Justification</mat-label><textarea matInput formControlName="justification" rows="4" maxlength="2000" placeholder="Explain the business need and expected benefit"></textarea>@if (form.controls.justification.hasError('required') && form.controls.justification.touched) { <mat-error>Justification is required.</mat-error> }@if (form.controls.justification.hasError('minlength')) { <mat-error>Enter at least 10 characters.</mat-error> }</mat-form-field>
+        <div class="attachment-field wide-field"><div class="field-label">Supporting Documents <span>Optional · PDF, JPG, PNG up to 20 MB each</span></div><input #fileInput type="file" multiple accept="application/pdf,image/jpeg,image/png" hidden (change)="onFileSelected($event)"><div class="attachment-control"><button mat-stroked-button type="button" (click)="fileInput.click()"><mat-icon>attach_file</mat-icon>Choose documents</button>@if (selectedFiles.length) { <span class="file-name"><mat-icon>description</mat-icon>{{ selectedFiles.length }} selected document(s)<button mat-icon-button type="button" aria-label="Remove attachment" (click)="removeAttachment()"><mat-icon>close</mat-icon></button></span> }@else if (existingAttachmentName) { <span class="file-name"><mat-icon>description</mat-icon>{{ existingAttachmentName }}</span> }@else { <span class="no-file">No file selected</span> }</div></div>
+        <mat-form-field appearance="outline" class="wide-field"><mat-label>Additional Notes</mat-label><textarea matInput formControlName="additionalNotes" rows="3" maxlength="1000"></textarea></mat-form-field>
+      </div>
+      <mat-divider></mat-divider><div class="form-actions"><button mat-button type="button" (click)="cancel()" [disabled]="saving">Cancel</button><span class="action-spacer"></span><button mat-stroked-button type="button" (click)="saveDraft()" [disabled]="saving || loadingDraft || draftLoadFailed || loadingDepartments"><mat-icon>save</mat-icon>Save as Draft</button><button mat-flat-button color="primary" type="submit" [disabled]="saving || loadingDraft || draftLoadFailed || loadingDepartments"><mat-icon>send</mat-icon>Submit for Approval</button></div>
+    </form>
+  </mat-card>
+</section>

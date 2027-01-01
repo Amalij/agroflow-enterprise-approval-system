@@ -1,0 +1,58 @@
+<section class="op-page">
+  <header class="op-heading"><div><h1>{{ config.title }}</h1><p>{{ config.description }}</p></div>
+    <div class="op-actions">
+      <button mat-stroked-button (click)="load()" [disabled]="loading"><mat-icon>refresh</mat-icon>Refresh</button>
+      @for(key of createActions; track key){<button mat-flat-button (click)="begin(key,null)" [disabled]="saving"><mat-icon>add</mat-icon>{{config.actions[key].label}}</button>}
+    </div>
+  </header>
+  @if(error){<div class="op-alert" role="alert">{{error}} <button mat-button (click)="load()">Retry</button></div>}
+  @if(message){<div class="op-success" role="status">{{message}}</div>}
+  @if(loading){<div class="op-loading"><mat-spinner diameter="32"></mat-spinner>Loading records…</div>}
+  @if(workspace&&!loading){
+    <section class="op-card">
+      <div class="op-filters">
+        <label>Search<input type="search" [(ngModel)]="query" placeholder="Reference, supplier or department"></label>
+        <label>Status<select [(ngModel)]="status"><option value="all">All statuses</option>@for(item of statuses;track item){<option [value]="item">{{item}}</option>}</select></label>
+        <label>Sort by<select [(ngModel)]="sort"><option value="recent">Latest activity</option><option value="amount">Lowest amount</option></select></label>
+      </div>
+      <div class="op-table-wrap">
+        <table><thead><tr><th>Reference / record</th><th>Department</th><th>Requester</th><th>Amount</th><th>Status</th><th>Updated</th><th>Actions</th></tr></thead>
+          <tbody>@for(row of rows;track row.id){<tr>
+            <td><button class="op-link" (click)="open(row)">{{row.reference}}</button><small>{{row.title}}</small></td>
+            <td>{{row.department || '—'}}</td><td>{{row.requester || '—'}}</td><td>{{row.amount === null ? '—' : (row.amount | currency:row.currency:'code':'1.2-2')}}</td>
+            <td><span class="op-status">{{row.status}}</span></td><td>{{row.updatedAt|date:'dd MMM yyyy'}}</td>
+            <td><button mat-button (click)="open(row)">View</button>@for(key of rowActions(row);track key){<button mat-stroked-button (click)="begin(key,row)" [disabled]="saving">{{config.actions[key].label}}</button>}</td>
+          </tr>}@empty{<tr><td colspan="7" class="op-empty">No matching records.</td></tr>}</tbody>
+        </table>
+      </div>
+    </section>
+  }
+  @if(selected||action){
+    <section class="op-card op-detail" aria-label="Record details and actions">
+      <header class="op-heading"><div><h2>{{ action?.label || selected?.title }}</h2><p>{{selected?.reference}} @if(selected){ · {{selected.status}} }</p></div><button mat-icon-button (click)="close()" aria-label="Close details" [disabled]="saving"><mat-icon>close</mat-icon></button></header>
+      @if(selected){
+        <dl>@for(item of selected.details;track $index){<div><dt>{{item.label}}</dt><dd>{{item.value}}</dd></div>}</dl>
+        @if(selected.documents.length){<div class="op-docs"><h3>Documents</h3>@for(doc of selected.documents;track doc.id){<a [href]="documentUrl(doc.id)" target="_blank" rel="noopener"><mat-icon>description</mat-icon>{{doc.fileName}}</a>}</div>}
+        @if(!action){<div class="op-actions">@for(key of rowActions(selected);track key){<button mat-flat-button (click)="begin(key,selected)">{{config.actions[key].label}}</button>}</div>}
+      }
+      @if(action){
+        <form (ngSubmit)="submit()" #operationForm="ngForm">
+          <div class="op-form">
+            @for(field of action.fields;track field.key){
+              <label [class.wide]="field.type==='textarea'||field.type==='file'">{{field.label}} @if(field.required){<span class="required">*</span>}
+                @switch(field.type){
+                  @case('textarea'){<textarea [name]="field.key" [(ngModel)]="values[field.key]" rows="3" [required]="!!field.required" [disabled]="saving"></textarea>}
+                  @case('select'){<select [name]="field.key" [(ngModel)]="values[field.key]" [required]="!!field.required" [disabled]="saving"><option value="">Select an option</option>@for(option of options(field);track option.value){<option [value]="option.value">{{option.label}}</option>}</select>}
+                  @case('file'){<input type="file" accept="application/pdf,image/jpeg,image/png" multiple (change)="chooseFiles($event)" [disabled]="saving"><small>PDF, JPG or PNG · 5 files, 20 MB each</small>}
+                  @default{<input [type]="field.type" [name]="field.key" [(ngModel)]="values[field.key]" [attr.min]="field.min??null" [attr.step]="field.step??null" [required]="!!field.required" [disabled]="saving">}
+                }
+              </label>
+            }
+          </div>
+          @if(formError){<p class="op-alert" role="alert">{{formError}}</p>}
+          <div class="op-actions end"><button mat-button type="button" (click)="close()" [disabled]="saving">Cancel</button><button mat-flat-button type="submit" [disabled]="saving || operationForm.invalid">{{saving?'Saving…':action.label}}</button></div>
+        </form>
+      }
+    </section>
+  }
+</section>

@@ -1,0 +1,29 @@
+<section class="dashboard">
+  <header class="dashboard-heading">
+    <div><h1>Welcome back, {{auth.currentUser()?.displayName}}</h1><p>Track requests, approvals and operational activity in your workspace.</p></div>
+    <div class="action-row"><a mat-flat-button routerLink="/requests/create"><mat-icon>add</mat-icon>Create request</a><a mat-stroked-button routerLink="/requests">My requests</a>@if(isApprover){<a mat-stroked-button routerLink="/approvals/pending">Approval queue</a>}</div>
+  </header>
+  <form class="dashboard-filters" (ngSubmit)="load()">
+    <label>From<input type="date" [(ngModel)]="dateFrom" name="dateFrom"></label><label>To<input type="date" [(ngModel)]="dateTo" name="dateTo"></label>
+    <label>Department<select name="department" [(ngModel)]="department"><option value="">All permitted departments</option>@for(item of snapshot?.departmentOptions??[];track item){<option [value]="item">{{item}}</option>}</select></label>
+    <label>Status<select name="status" [(ngModel)]="status"><option value="">All statuses</option>@for(item of statuses;track item){<option [value]="item">{{item}}</option>}</select></label>
+    <button mat-stroked-button type="submit" [disabled]="loading"><mat-icon>filter_list</mat-icon>Apply filters</button>
+  </form>
+  @if(error){<div class="dashboard-alert" role="alert">{{error}} <button mat-button (click)="load()">Retry</button></div>}
+  @if(loading){<div class="dashboard-loading"><mat-spinner diameter="32"></mat-spinner>Loading dashboard…</div>}
+  @if(snapshot;as data){
+    <div class="metrics-grid">@for(metric of metrics;track metric.label){<mat-card appearance="outlined" class="metric"><div><span>{{metric.label}}</span><mat-icon>{{metric.icon}}</mat-icon></div><strong>{{metric.value}}</strong></mat-card>}</div>
+    <div class="chart-grid">
+      <mat-card appearance="outlined" class="panel"><div class="panel-header"><h2>Request status</h2></div>
+        @for(item of data.statusCounts;track item.status){<div class="bar-row"><span>{{item.status}}</span><div class="bar-rail"><div class="bar" [style.width.%]="statusBar(item.count)"></div></div><strong>{{item.count}}</strong></div>}@empty{<p class="empty">No request activity yet.</p>}
+      </mat-card>
+      <mat-card appearance="outlined" class="panel"><div class="panel-header"><h2>Monthly requests</h2></div>
+        @for(item of data.monthly;track item.month){<div class="bar-row"><span>{{item.month}}</span><div class="bar-rail"><div class="bar blue" [style.width.%]="monthlyBar(item.count)"></div></div><strong>{{item.count}}</strong></div>}@empty{<p class="empty">No monthly activity.</p>}
+      </mat-card>
+      <mat-card appearance="outlined" class="panel"><div class="panel-header"><h2>Module overview</h2></div><div class="table-scroll"><table><thead><tr><th>Module</th><th>Total</th><th>Pending</th><th>Completed</th></tr></thead><tbody>@for(item of data.modules;track item.type){<tr><td>{{item.type}}</td><td>{{item.total}}</td><td>{{item.pending}}</td><td>{{item.completed}}</td></tr>}@empty{<tr><td colspan="4">No module activity.</td></tr>}</tbody></table></div></mat-card>
+      <mat-card appearance="outlined" class="panel"><div class="panel-header"><h2>Department activity</h2>@if(canReport){<a routerLink="/reports">Reports</a>}</div>@for(item of data.departments;track item.name){<div class="bar-row"><span>{{item.name}}</span><div class="bar-rail"><div class="bar teal" [style.width.%]="departmentBar(item.count)"></div></div><strong>{{item.count}}</strong></div>}@empty{<p class="empty">No department activity.</p>}</mat-card>
+    </div>
+    <mat-card class="panel" appearance="outlined"><div class="panel-header"><h2>Recent requests</h2><a routerLink="/requests">View all</a></div><div class="table-scroll"><table><thead><tr><th>Reference</th><th>Request</th><th>Department</th><th>Amount</th><th>Status</th><th>Date</th></tr></thead><tbody>@for(row of data.recentRequests;track row.id){<tr><td><a [routerLink]="requestPath(row)">{{row.id}}</a></td><td>{{row.title}}<small>{{row.type}}</small></td><td>{{row.departmentName}}</td><td>{{row.amount|currency:row.currency:'code'}}</td><td><app-request-status-chip [status]="row.status"></app-request-status-chip></td><td>{{row.submittedAt|date:'dd MMM yyyy'}}</td></tr>}@empty{<tr><td colspan="6" class="empty">No requests to show. Create your first request to get started.</td></tr>}</tbody></table></div></mat-card>
+    @if(isApprover){<mat-card class="panel" appearance="outlined"><div class="panel-header"><h2>Pending approvals</h2><a routerLink="/approvals/pending">View queue</a></div><div class="table-scroll"><table><thead><tr><th>Reference</th><th>Request</th><th>Requested by</th><th>Amount</th><th>Level</th><th>Action</th></tr></thead><tbody>@for(row of data.pendingApprovals;track row.id){<tr><td>{{row.id}}</td><td>{{row.title}}</td><td>{{row.requester.fullName}}</td><td>{{row.amount|currency:row.currency:'code'}}</td><td>{{row.currentApprovalLevel}}</td><td><a mat-stroked-button [routerLink]="['/approvals',row.id]">Review</a></td></tr>}@empty{<tr><td colspan="6" class="empty">Your approval queue is clear.</td></tr>}</tbody></table></div></mat-card>}
+  }
+</section>

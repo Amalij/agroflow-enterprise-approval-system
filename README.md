@@ -1,38 +1,15 @@
 # AgroFlow Enterprise Approval Management System
 
-AgroFlow is a centralized Enterprise Approval Management System.
+A centralized workflow platform for Phase 1: IOU Management, Petty Cash Management, Procurement Process Management and common approvals.
 
-## Phase 1 Modules
+## Project structure
 
-1. IOU Management
-2. Petty Cash Management
-3. Procurement Process Management
+- [Frontend](frontend/agroflow-frontend/README.md): Angular 20, TypeScript, Angular Material, SCSS and RxJS.
+- [Backend implementation guide](docs/BACKEND_IMPLEMENTATION.md): Java 21, Spring Boot, Spring Security, JWT, REST, JPA/Hibernate and PostgreSQL; implementation order and API contract.
+- Existing backend foundation is maintained separately in `feature/backend-integration`.
 
-## Technology Stack
+The frontend uses actual server endpoints; there is no fake authentication or demo data. Implement the backend contract before expecting sign-in and business workflows to function.
 
-### Frontend
-- Angular
-- TypeScript
-- Angular Material
-- HTML5
-- SCSS
-
-### Backend
-- Java
-- Spring Boot
-- Spring Security
-- JWT
-- REST API
-- JPA / Hibernate
-
-### Database
-- PostgreSQL
-
-## Project Architecture
-
-The system will use a reusable approval workflow engine that can support multiple enterprise approval processes.
-
-## Development Team
-
+## Development team
 - Amali Jayathissa
 - Sawani Ayodha
